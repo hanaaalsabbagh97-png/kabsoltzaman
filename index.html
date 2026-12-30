@@ -59,10 +59,10 @@ dialog{border:1px solid var(--gold);border-radius:10px;background:var(--card);co
 <script>
 const WA='963992159330',KEY='capsule-v1',$=s=>document.querySelector(s);
 const names=['أنظر إلى الوراء','أكتشف نفسي','أرسم طريقي','رسالة إلى المستقبل'];
-const past=['ما أجمل شيء حدث لي في العام الماضي؟','ما الإنجاز الذي أشعر بالفخر تجاهه، ولو بدا صغيراً؟','أي موقف علّمني درساً لن أنساه؟','لو عاد بي الزمن، ما الذي كنت سأتعامل معه بطريقة مختلفة؟','عادة ساعدتني...','وعادة أعاقتني...'];
+const past=['ما أجمل شيء حدث لي في عام ٢٠٢٦؟','ما الإنجاز الذي أشعر بالفخر تجاهه، ولو بدا صغيراً؟','أي موقف علّمني درساً لن أنساه؟','لو عاد بي الزمن، ما الذي كنت سأتعامل معه بطريقة مختلفة؟','عادة ساعدتني...','وعادة أعاقتني...'];
 const self=['المهارة التي أمتلكها وأريد تنميتها','أمرٌ أؤجّله باستمرار','عندما أواجه صعوبة، ماذا أفعل عادةً؟','صفة أريد أن تصبح جزءاً من شخصيتي','شيء جميل ربما لا أنتبه إليه في نفسي'];
 const areas=['علاقتي بالله وأخلاقي','دراستي وتعلّمي','نفسي وحياتي وعلاقاتي'];
-const goal=['هدفي لهذا العام','لماذا أريد تحقيقه؟','خطواتي الصغيرة نحوه','العقبة التي أتوقعها','إذا ظهرت العقبة، فسوف...','العادة التي سألتزم بها'];
+const goal=['هدفي لعام ٢٠٢٧','لماذا أريد تحقيقه؟','خطواتي الصغيرة نحوه','العقبة التي أتوقعها','إذا ظهرت العقبة، فسوف...','العادة التي سألتزم بها'];
 const fut=['عزيزتي أنا في نهاية العام...','أتمنى أنكِ استطعتِ...','أرجو ألا تكوني قد نسيتِ...','إذا تعثرتِ في الطريق فتذكري أن...','أكثر شيء أريد أن أشكركِ عليه هو...','كلمتي التي أريد أن أعيش بها هذا العام...'];
 const PROMISE='أعد نفسي أن أحاول، وأن أتعلم، وأن أبدأ من جديد كلما احتجت.';
 const END='انتهت رحلتكِ الأولى، لكن الحكاية لم تنتهِ بعد... نلتقي في نهاية العام';
@@ -77,16 +77,19 @@ const line=(k,p)=>`<input id="${k}" value="${val(k)}" aria-label="${p}" placehol
 const views=[
 ()=>`<div class="center step"><svg width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#a8873f" stroke-width="2" aria-hidden="true"><path d="M25 10h40M25 80h40M30 10c0 22 15 25 15 35S30 58 30 80M60 10c0 22-15 25-15 35s15 13 15 35M37 73q8-10 16 0"/></svg>
 <h1>كبسولة الزمن</h1><p class="ruq">رسالة منّي اليوم إلى من سأكون غداً</p>
-<div class="sheet letter"><p class="ruq" style="font-size:1.4rem">«هناك نسخة منكِ تنتظركِ في نهاية هذا العام... ماذا تحبين أن تخبريها اليوم؟»</p>
-<p>توقفي قليلاً، خذي نفساً عميقاً، وامنحي نفسكِ فرصة للتأمل. هذه الرحلة لكِ وحدكِ، لا توجد إجابات صحيحة أو خاطئة، ولا نبحث عن الكمال، بل عن خطوة صغيرة نحو نسخة أفضل منكِ.</p></div>
+<div class="sheet letter"><p class="ruq" style="font-size:1.4rem">«هناك نسخة تنتظركِ في نهاية العام القادم... ماذا تحبين أن تخبريها اليوم؟»</p>
+<p>مضى عامٌ بكل ما فيه، ضحكاته وتعبه ودروسه، وها هي صفحة ٢٠٢٧ بيضاء تنتظر خطّكِ.</p>
+<p>قبل أن تكتبي أول سطر فيها، توقفي قليلاً، خذي نفساً عميقاً، والتفتي إلى نفسكِ بلطف: من أين جئتِ؟ وماذا اكتشفتِ فيكِ؟ وإلى أين تحبين أن تمضي؟</p>
+<p>ثم اتركي لها رسالة، تقرئينها حين يوشك العام أن ينتهي.</p>
+<p>هذه الرحلة لكِ وحدكِ، لا توجد إجابات صحيحة أو خاطئة، ولا نبحث عن الكمال، بل عن خطوة صغيرة نحو نسخة أفضل منكِ.</p></div>
 <button class="main" data-go="1">${Object.keys(S.a).length?'تابعي رحلتكِ':'ابدئي رحلتكِ'}</button>
-<small>أربع محطات، وكل سؤال يمكنكِ تخطيه. إجاباتكِ لا تُرسل إلى أحد، لكن من يستخدم هذا المتصفح يستطيع رؤيتها.</small></div>`,
+<small>إجاباتكِ لا تُرسل إلى أحد، لكن من يستخدم هذا المتصفح يستطيع رؤيتها.</small></div>`,
 ()=>`<p class="note">لا تنظري إلى الماضي لتلومي نفسكِ، بل لتتعلمي منه.</p><div class="sheet">${past.map((q,i)=>area('p'+i,q)).join('')}</div>`,
 ()=>`<div class="sheet"><label>ثلاث صفات أحبها في نفسي</label>${[1,2,3].map(i=>line('t'+i,'الصفة '+i)).join('')}${self.map((q,i)=>area('s'+i,q)).join('')}</div>`,
 ()=>`<p class="note">هدف واحد صغير وواضح في كل مجال يكفي. مثال: «أقرأ صفحتين بعد الفجر» أوضح من «أكون أفضل».</p><div class="sheet">${areas.map((n,i)=>`<details ${i?'':'open'}><summary>${n}</summary>${goal.map((q,j)=>area(`g${i}_${j}`,q)).join('')}</details>`).join('')}</div>
 <div class="sheet letter"><h3>وعد صغير لنفسي</h3>${area('vow','عادة واحدة فقط أبدأ بها من هذا الأسبوع')}</div>`,
 ()=>`<div class="sheet letter">${fut.map((q,i)=>area('f'+i,q)).join('')}<p class="ruq center">«${PROMISE}»</p>
-<label for="name">اسمي (إن أحببتِ)</label>${line('name','اسمي')}<label for="date">أفتح كبسولتي في</label><input type="date" id="date" value="${val('date')||'2027-05-31'}"></div>`];
+<label for="name">اسمي (إن أحببتِ)</label>${line('name','اسمي')}<label for="date">أفتح كبسولتي في</label><input type="date" id="date" value="${val('date')||'2027-12-31'}"></div>`];
 function sections(){
 const q=(list,p)=>list.map((t,i)=>[t,S.a[p+i]]);
 return[['رسالتي إلى المستقبل',q(fut,'f')],['وعدي الصغير',[['سأبدأ بـ',S.a.vow]]],['أنظر إلى الوراء',q(past,'p')],
@@ -124,7 +127,7 @@ if(d=='copy'||d=='wa'){const t='تقييم نشاط كبسولة الزمن\n'+[
 if(d=='wa'){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');return}
 const done=()=>b.textContent='تم النسخ';const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();if(document.execCommand('copy'))done();x.remove()};
 navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old()}
-if(d=='seal')ask('هل أنتِ مستعدة لإغلاق كبسولتكِ؟',()=>{S.a.date=S.a.date||$('#date').value||'2027-05-31';S.sealed=true;update()});
+if(d=='seal')ask('هل أنتِ مستعدة لإغلاق كبسولتكِ؟',()=>{S.a.date=S.a.date||$('#date').value||'2027-12-31';S.sealed=true;update()});
 if(d=='open'){S.sealed=false;S.step=4;update()}
 if(d=='reset')ask('ستُمحى كل إجاباتكِ من هذا الجهاز. هل أنتِ متأكدة؟',()=>{S={step:0,a:{},sealed:false};try{localStorage.removeItem(KEY)}catch(e){}render()});
 if(d=='print'){$('#print').innerHTML=doc();print()}
