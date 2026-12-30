@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كبسولة الزمن | رسالة منّي اليوم إلى من سأكون غداً</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f8f3e6;--paper:#ecdfc2;--olive:#56613d;--ink:#33362a;--gold:#a8873f;--line:#d6c59c;--card:#fdfaf1;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory) radial-gradient(#a8873f22 1px,transparent 1px) 0 0/18px 18px;color:var(--ink);font:400 17px/1.8 Tajawal,Tahoma,sans-serif}
+main{max-width:620px;margin:auto;padding:20px 18px 60px}
+h1,h2,h3,.ruq{font-family:'Aref Ruqaa',serif;color:var(--olive);line-height:1.5}
+h1{font-size:3.2rem;margin:0}h2{font-size:1.9rem;margin:14px 0 4px}
+.center{text-align:center}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 18px;box-shadow:0 10px 30px #5b4a2018;margin:16px 0}
+label{display:block;font-weight:500;margin:20px 0 6px}
+textarea,input{width:100%;font:inherit;color:inherit;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px}
+textarea{min-height:96px;resize:vertical;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local;border:0}
+input+input{margin-top:8px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button{font:700 1rem Tajawal,Tahoma,sans-serif;cursor:pointer;padding:11px 24px;border-radius:40px;border:1px solid var(--olive);background:transparent;color:var(--olive)}
+button[aria-pressed=true]{background:var(--gold);color:#fff}
+button.main{background:var(--olive);color:var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:20px}
+.row.center{justify-content:center}
+nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:.8rem}
+nav button{border:0;padding:4px 0;font-weight:500;border-radius:8px}
+.clock{display:block;width:38px;height:38px;margin:auto;border:2px solid var(--line);border-radius:50%;position:relative;background:var(--card)}
+.clock:before,.clock:after{content:'';position:absolute;bottom:50%;right:calc(50% - 1px);width:2px;background:currentColor;transform-origin:bottom}
+.clock:before{height:13px}.clock:after{height:9px;transform:rotate(var(--a))}
+nav .on .clock{border-color:var(--gold);background:var(--paper)}
+.note{border-right:3px solid var(--gold);padding:4px 12px;color:var(--olive)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font:700 1.25rem 'Aref Ruqaa',serif;color:var(--olive)}
+.letter{background:var(--paper)}
+small{display:block;color:#66654f}
+.step{animation:in .5s ease}@keyframes in{from{opacity:0}}
+.scene{position:relative;width:260px;height:250px;margin:20px auto}
+.paper,.env,.flap,.seal{position:absolute}
+.paper{width:200px;height:130px;right:30px;top:0;background:var(--card) repeating-linear-gradient(transparent 0 17px,var(--line) 17px 18px);border:1px solid var(--line);animation:drop 2s 1 forwards}
+.env{bottom:0;right:0;width:260px;height:150px;background:var(--paper);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);filter:brightness(.97)}
+.flap{bottom:65px;right:0;width:260px;height:85px;background:#dfcfa9;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);animation:close .8s 2s forwards}
+.seal{bottom:30px;right:92px;width:76px;height:76px;border-radius:50%;background:var(--gold);border:5px double var(--card);color:#fff;font:700 .85rem/1.3 'Aref Ruqaa',serif;display:grid;place-content:center;text-align:center;opacity:0;animation:stamp .5s 2.8s forwards}
+@keyframes drop{40%{transform:scaleY(.6)}to{transform:translateY(120px) scaleY(.6)}}
+@keyframes close{to{transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.8)}to{opacity:1}}
+dialog{border:1px solid var(--gold);border-radius:10px;background:var(--card);color:var(--ink);max-width:320px;text-align:center}
+#print{display:none}
+#print h3{margin:18px 0 4px;break-after:avoid}#print p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}#print b{display:block;color:var(--olive)}
+@media print{body{background:#fff}main,dialog{display:none}#print{display:block;padding:0}@page{margin:18mm}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="print"></div>
+<dialog id="dlg"><p id="msg"></p><div class="row center"><button class="main" id="yes">نعم</button><button id="no">تراجعي</button></div></dialog>
+<script>
+const WA='963992159330',KEY='capsule-v1',$=s=>document.querySelector(s);
+const names=['أنظر إلى الوراء','أكتشف نفسي','أرسم طريقي','رسالة إلى المستقبل'];
+const past=['ما أجمل شيء حدث لي في العام الماضي؟','ما الإنجاز الذي أشعر بالفخر تجاهه، ولو بدا صغيراً؟','أي موقف علّمني درساً لن أنساه؟','لو عاد بي الزمن، ما الذي كنت سأتعامل معه بطريقة مختلفة؟','عادة ساعدتني...','وعادة أعاقتني...'];
+const self=['المهارة التي أمتلكها وأريد تنميتها','أمرٌ أؤجّله باستمرار','عندما أواجه صعوبة، ماذا أفعل عادةً؟','صفة أريد أن تصبح جزءاً من شخصيتي','شيء جميل ربما لا أنتبه إليه في نفسي'];
+const areas=['علاقتي بالله وأخلاقي','دراستي وتعلّمي','نفسي وحياتي وعلاقاتي'];
+const goal=['هدفي لهذا العام','لماذا أريد تحقيقه؟','خطواتي الصغيرة نحوه','العقبة التي أتوقعها','إذا ظهرت العقبة، فسوف...','العادة التي سألتزم بها'];
+const fut=['عزيزتي أنا في نهاية العام...','أتمنى أنكِ استطعتِ...','أرجو ألا تكوني قد نسيتِ...','إذا تعثرتِ في الطريق فتذكري أن...','أكثر شيء أريد أن أشكركِ عليه هو...','كلمتي التي أريد أن أعيش بها هذا العام...'];
+const PROMISE='أعد نفسي أن أحاول، وأن أتعلم، وأن أبدأ من جديد كلما احتجت.';
+const END='انتهت رحلتكِ الأولى، لكن الحكاية لم تنتهِ بعد... نلتقي في نهاية العام';
+let S={step:0,a:{},sealed:false},ok=true;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch(e){ok=false}const n=$('#st');if(n)n.textContent=status()};
+const status=()=>ok?'تُحفظ كلماتكِ تلقائياً على هذا الجهاز':'تعذّر الحفظ في هذا المتصفح، احفظي نسخة قبل الخروج';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=k=>esc(S.a[k]);
+const area=(k,q)=>`<label for="${k}">${q}</label><textarea id="${k}">${val(k)}</textarea>`;
+const line=(k,p)=>`<input id="${k}" value="${val(k)}" aria-label="${p}" placeholder="${p}">`;
+const views=[
+()=>`<div class="center step"><svg width="90" height="90" viewBox="0 0 90 90" fill="none" stroke="#a8873f" stroke-width="2" aria-hidden="true"><path d="M25 10h40M25 80h40M30 10c0 22 15 25 15 35S30 58 30 80M60 10c0 22-15 25-15 35s15 13 15 35M37 73q8-10 16 0"/></svg>
+<h1>كبسولة الزمن</h1><p class="ruq">رسالة منّي اليوم إلى من سأكون غداً</p>
+<div class="sheet letter"><p class="ruq" style="font-size:1.4rem">«هناك نسخة منكِ تنتظركِ في نهاية هذا العام... ماذا تحبين أن تخبريها اليوم؟»</p>
+<p>توقفي قليلاً، خذي نفساً عميقاً، وامنحي نفسكِ فرصة للتأمل. هذه الرحلة لكِ وحدكِ، لا توجد إجابات صحيحة أو خاطئة، ولا نبحث عن الكمال، بل عن خطوة صغيرة نحو نسخة أفضل منكِ.</p></div>
+<button class="main" data-go="1">${Object.keys(S.a).length?'تابعي رحلتكِ':'ابدئي رحلتكِ'}</button>
+<small>أربع محطات، وكل سؤال يمكنكِ تخطيه. إجاباتكِ لا تُرسل إلى أحد، لكن من يستخدم هذا المتصفح يستطيع رؤيتها.</small></div>`,
+()=>`<p class="note">لا تنظري إلى الماضي لتلومي نفسكِ، بل لتتعلمي منه.</p><div class="sheet">${past.map((q,i)=>area('p'+i,q)).join('')}</div>`,
+()=>`<div class="sheet"><label>ثلاث صفات أحبها في نفسي</label>${[1,2,3].map(i=>line('t'+i,'الصفة '+i)).join('')}${self.map((q,i)=>area('s'+i,q)).join('')}</div>`,
+()=>`<p class="note">هدف واحد صغير وواضح في كل مجال يكفي. مثال: «أقرأ صفحتين بعد الفجر» أوضح من «أكون أفضل».</p><div class="sheet">${areas.map((n,i)=>`<details ${i?'':'open'}><summary>${n}</summary>${goal.map((q,j)=>area(`g${i}_${j}`,q)).join('')}</details>`).join('')}</div>
+<div class="sheet letter"><h3>وعد صغير لنفسي</h3>${area('vow','عادة واحدة فقط أبدأ بها من هذا الأسبوع')}</div>`,
+()=>`<div class="sheet letter">${fut.map((q,i)=>area('f'+i,q)).join('')}<p class="ruq center">«${PROMISE}»</p>
+<label for="name">اسمي (إن أحببتِ)</label>${line('name','اسمي')}<label for="date">أفتح كبسولتي في</label><input type="date" id="date" value="${val('date')||'2027-05-31'}"></div>`];
+function sections(){
+const q=(list,p)=>list.map((t,i)=>[t,S.a[p+i]]);
+return[['رسالتي إلى المستقبل',q(fut,'f')],['وعدي الصغير',[['سأبدأ بـ',S.a.vow]]],['أنظر إلى الوراء',q(past,'p')],
+['أكتشف نفسي',[['صفات أحبها',[1,2,3].map(i=>S.a['t'+i]).filter(Boolean).join('، ')],...q(self,'s')]],
+...areas.map((n,i)=>[n,q(goal,`g${i}_`)])]}
+function doc(){
+return`<h2>كبسولة الزمن</h2><p>${S.a.name?'رسالة '+esc(S.a.name)+'\n':''}تُفتح في: ${val('date')}</p>`+
+sections().map(([h,r])=>{r=r.filter(x=>x[1]&&x[1].trim());return r.length?`<h3>${h}</h3>`+r.map(([k,v])=>`<p><b>${k}</b>${esc(v)}</p>`).join(''):''}).join('')+`<p><b>${PROMISE}</b></p>`}
+const rate=['هل استمتعتِ بالرحلة؟','هل ساعدتكِ على فهم نفسكِ أكثر؟','هل خرجتِ بهدف تستطيعين البدء به؟'];
+const opts=['نعم','إلى حدٍّ ما','ليس بعد'];
+const open_=['أكثر محطة أفادتني، ولماذا؟','اقتراح لتحسين النشاط'];
+const review=()=>`<div class="sheet" style="text-align:right"><h3>ما رأيكِ في النشاط؟</h3><small>اختياري. يُرسل التقييم فقط دون إجابات الكبسولة، وسيظهر رقمكِ للمرشدة عند الإرسال.</small>${rate.map((q,i)=>`<label>${q}</label><div class="row" style="justify-content:flex-start;margin:0">${opts.map(o=>`<button data-e="e${i}" aria-pressed="${S.a['e'+i]==o}">${o}</button>`).join('')}</div>`).join('')}${open_.map((q,i)=>area('n'+i,q)).join('')}<p class="center"><button class="main" data-do="wa">إرسال تقييمي عبر واتساب</button> <button data-do="copy">نسخ تقييمي</button></p></div>`;
+function sealed(){
+const due=new Date()>=new Date(S.a.date+'T00:00');
+return`<div class="center step"><div class="scene" aria-hidden="true"><div class="paper"></div><div class="env"></div><div class="flap"></div><div class="seal">كبسولة<br>الزمن</div></div>
+<h2>${due?'حان موعد فتح كبسولتكِ':END}</h2><p>موعد الفتح: ${val('date')}</p>
+<div class="row center"><button class="main" data-do="print">طباعة أو حفظ PDF</button><button data-do="file">حفظ نسخة على الجهاز</button><button data-do="open">${due?'افتحي الرسالة':'إعادة الفتح للتعديل'}</button><button data-do="reset">رحلة جديدة</button></div>
+<small>للحصول على PDF: اضغطي الزر الأول ثم اختاري «حفظ بتنسيق PDF».</small>${review()}</div>`}
+function render(){
+const s=S.step;
+$('#app').innerHTML=S.sealed?sealed():s?`<nav aria-label="محطات الرحلة">${names.map((n,i)=>`<button data-go="${i+1}" class="${i<s?'on':''}" ${i+1==s?'aria-current="step"':''}><span class="clock" style="--a:${(i+1)*90}deg"></span>${n}</button>`).join('')}</nav>
+<div class="step"><h2>${names[s-1]}</h2>${views[s]()}<div class="row"><button data-go="${s-1}">السابق</button>${s<4?`<button class="main" data-go="${s+1}">المحطة التالية</button>`:'<button class="main" data-do="seal">أغلقي الكبسولة</button>'}</div></div>
+<small class="center" id="st">${status()}</small><p class="center"><button data-do="reset">إعادة تعيين الرحلة</button></p><small class="center">إن أثقل عليكِ شيء أثناء الكتابة، فتوقفي وتحدثي مع المرشدة أو مع شخص كبير تثقين به.</small>`:views[0]();
+$('#app').insertAdjacentHTML('beforeend','<small class="center" style="margin-top:30px">الثانوية الشرعية للبنات في الهامة<br>إعداد المرشدة التربوية هناء الصباغ</small>')}
+function ask(text,fn){$('#msg').textContent=text;$('#dlg').showModal();$('#yes').onclick=()=>{$('#dlg').close();fn()};$('#no').onclick=()=>$('#dlg').close()}
+const update=()=>{save();render();scrollTo(0,0)};
+addEventListener('input',e=>{if(e.target.id){S.a[e.target.id]=e.target.value;save()}});
+addEventListener('beforeprint',()=>$('#print').innerHTML=doc());
+addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go!==undefined){S.step=+b.dataset.go;update()}
+const d=b.dataset.do;
+if(b.dataset.e){S.a[b.dataset.e]=b.textContent;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b))}
+if(d=='copy'||d=='wa'){const t='تقييم نشاط كبسولة الزمن\n'+[...rate.map((q,i)=>q+' '+(S.a['e'+i]||'—')),...open_.map((q,i)=>q+': '+(S.a['n'+i]||'—'))].join('\n');
+if(d=='wa'){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');return}
+const done=()=>b.textContent='تم النسخ';const old=()=>{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();if(document.execCommand('copy'))done();x.remove()};
+navigator.clipboard?navigator.clipboard.writeText(t).then(done,old):old()}
+if(d=='seal')ask('هل أنتِ مستعدة لإغلاق كبسولتكِ؟',()=>{S.a.date=S.a.date||$('#date').value||'2027-05-31';S.sealed=true;update()});
+if(d=='open'){S.sealed=false;S.step=4;update()}
+if(d=='reset')ask('ستُمحى كل إجاباتكِ من هذا الجهاز. هل أنتِ متأكدة؟',()=>{S={step:0,a:{},sealed:false};try{localStorage.removeItem(KEY)}catch(e){}render()});
+if(d=='print'){$('#print').innerHTML=doc();print()}
+if(d=='file'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>كبسولتي</title><body style="font:17px/1.8 Tahoma;max-width:620px;margin:auto;padding:20px;background:#f8f3e6;white-space:normal"><style>p{white-space:pre-wrap}b{display:block;color:#56613d}</style>${doc()}`],{type:'text/html'}));l.download='كبسولتي.html';l.click()}
+});
+render();
+</script>
+</body>
+</html>
